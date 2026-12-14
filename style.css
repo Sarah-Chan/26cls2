@@ -1,0 +1,322 @@
+  /* ---------------------------------------------------------
+     0. 设计变量（改这里 = 改全站配色，讲解重点）
+     --------------------------------------------------------- */
+  :root {
+    --navy:   #0b2a4a;      /* 主色：交通蓝 */
+    --navy-2: #103c68;
+    --orange: #ff6b1a;      /* 强调色：工程橙 */
+    --ink:    #16202e;      /* 正文 */
+    --muted:  #6b7b8f;      /* 次要文字 */
+    --line:   #e2e8f0;
+    --bg:     #f7f9fc;
+    --card:   #ffffff;
+    --radius: 16px;
+
+    /* ============================================================
+       ★★★ 换配图只改下面这 4 行 ★★★
+       图片全部来自 Pexels（免费可商用，无需注册、无需登录），
+       格式固定：https://images.pexels.com/photos/【图片ID】/pexels-photo-【图片ID】.jpeg
+       末尾 ?auto=compress&cs=tinysrgb&w=1600 是压缩+宽度参数，保留即可。
+       换图方法：把 url('...') 里的地址整串替换成你自己的。
+       ============================================================ */
+    --img-hero:    url('https://images.pexels.com/photos/18048834/pexels-photo-18048834.jpeg?auto=compress&cs=tinysrgb&w=1600');
+    --img-course1: url('https://images.pexels.com/photos/7381786/pexels-photo-7381786.jpeg?auto=compress&cs=tinysrgb&w=800');
+    --img-course2: url('https://images.pexels.com/photos/24376862/pexels-photo-24376862.jpeg?auto=compress&cs=tinysrgb&w=800');
+    --img-course3: url('https://images.pexels.com/photos/8381615/pexels-photo-8381615.jpeg?auto=compress&cs=tinysrgb&w=800');
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { width: min(1120px, 92vw); margin: 0 auto; }
+
+  /* ---------------------------------------------------------
+     1. 顶部导航
+     --------------------------------------------------------- */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(11, 42, 74, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 62px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 9px;
+    color: #fff; font-weight: 800; font-size: 16px; letter-spacing: 0.02em;
+  }
+  /* 纯 CSS 画的"车轮"标志 */
+  .logo-mark {
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 3px solid var(--orange);
+    position: relative;
+  }
+  .logo-mark::after {
+    content: ""; position: absolute; inset: 5px;
+    border-radius: 50%; background: var(--orange); opacity: 0.65;
+  }
+  nav ul { display: flex; gap: 26px; list-style: none; }
+  nav a {
+    color: rgba(255, 255, 255, 0.82); text-decoration: none;
+    font-size: 14px; padding: 4px 0; border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  nav a:hover { color: #fff; border-color: var(--orange); }
+
+  /* ---------------------------------------------------------
+     2. 首屏 Hero
+     --------------------------------------------------------- */
+  .hero {
+    position: relative;
+    padding: 96px 0 104px;
+    color: #fff;
+    overflow: hidden;
+    /* 三层叠加，从下到上：①渐变兜底 ②照片 ③半透明遮罩（保证白字永远看得清）
+       照片加载失败时，①的渐变仍然在，页面不会变成白底 */
+    background:
+      linear-gradient(105deg, rgba(6,20,38,0.94) 0%, rgba(6,20,38,0.82) 42%, rgba(6,20,38,0.48) 100%),
+      var(--img-hero) center / cover no-repeat,
+      linear-gradient(155deg, var(--navy) 0%, #061a30 100%);
+  }
+  /* 网格纹理：两条重复渐变叠出来的"工程图纸"感，无需图片 */
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.045) 0 1px, transparent 1px 42px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.045) 0 1px, transparent 1px 42px);
+    pointer-events: none;
+  }
+  /* 右上角橙色光晕 */
+  .hero::after {
+    content: ""; position: absolute; width: 520px; height: 520px;
+    right: -160px; top: -220px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,107,26,0.42) 0%, transparent 68%);
+    pointer-events: none;
+  }
+  .hero .wrap { position: relative; z-index: 2; }
+  .kicker {
+    display: inline-block; padding: 6px 14px; border-radius: 999px;
+    background: rgba(255, 107, 26, 0.16);
+    border: 1px solid rgba(255, 107, 26, 0.45);
+    color: #ffb88a; font-size: 12.5px; letter-spacing: 0.12em;
+    margin-bottom: 22px;
+  }
+  .hero h1 {
+    font-size: clamp(30px, 5vw, 52px);
+    line-height: 1.18; font-weight: 800; letter-spacing: -0.01em;
+    max-width: 18em;
+  }
+  .hero h1 em { font-style: normal; color: var(--orange); }
+  .hero p.lead {
+    margin-top: 18px; max-width: 40em;
+    font-size: 16.5px; color: rgba(255, 255, 255, 0.76);
+  }
+  .hero-actions { margin-top: 34px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 13px 26px; border-radius: 10px;
+    font-size: 15px; font-weight: 700; text-decoration: none;
+    transition: transform 0.18s, box-shadow 0.25s, background 0.2s;
+  }
+  .btn-primary {
+    background: var(--orange); color: #fff;
+    box-shadow: 0 10px 26px rgba(255, 107, 26, 0.34);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(255,107,26,0.44); }
+  .btn-ghost { border: 1px solid rgba(255,255,255,0.32); color: #fff; }
+  .btn-ghost:hover { background: rgba(255,255,255,0.1); transform: translateY(-3px); }
+
+  /* ---------------------------------------------------------
+     3. 通用区块与标题
+     --------------------------------------------------------- */
+  section { padding: 78px 0; }
+  .sec-head { margin-bottom: 42px; }
+  .sec-head .eyebrow {
+    font-size: 12.5px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--orange); font-weight: 700; margin-bottom: 8px;
+  }
+  .sec-head h2 { font-size: clamp(23px, 3vw, 31px); font-weight: 800; letter-spacing: -0.01em; }
+  .sec-head p { margin-top: 10px; color: var(--muted); font-size: 15px; }
+
+  /* ---------------------------------------------------------
+     4. 关于我：左文右卡
+     --------------------------------------------------------- */
+  .about-grid {
+    display: grid; grid-template-columns: 1.55fr 1fr; gap: 44px; align-items: center;
+  }
+  .about-text p { margin-bottom: 14px; color: #3d4d61; }
+  .about-text p:last-child { margin-bottom: 0; }
+  .tag-row { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 20px; }
+  .tag-row span {
+    padding: 6px 13px; border-radius: 999px; font-size: 12.5px;
+    background: #eaf1fb; color: #2a5b96; border: 1px solid #d4e3f7;
+  }
+
+  .profile-card {
+    background: var(--card); border-radius: var(--radius);
+    border: 1px solid var(--line); padding: 30px 26px; text-align: center;
+    box-shadow: 0 18px 44px rgba(11, 42, 74, 0.09);
+  }
+  /* 头像占位：首字母 + 渐变，不用上传照片也能看得过去 */
+  .avatar {
+    width: 92px; height: 92px; margin: 0 auto 18px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: 34px; font-weight: 800; color: #fff;
+    background: linear-gradient(140deg, var(--navy-2), var(--orange));
+    box-shadow: 0 12px 28px rgba(11, 42, 74, 0.24);
+  }
+  .profile-card h3 { font-size: 19px; }
+  .profile-card .role { color: var(--muted); font-size: 13.5px; margin-top: 5px; }
+  .profile-card .meta {
+    margin-top: 18px; padding-top: 18px; border-top: 1px dashed var(--line);
+    font-size: 13px; color: var(--muted); text-align: left;
+  }
+  .profile-card .meta div { display: flex; justify-content: space-between; padding: 5px 0; }
+  .profile-card .meta b { color: var(--ink); font-weight: 600; }
+
+  /* ---------------------------------------------------------
+     5. 课程卡片
+     --------------------------------------------------------- */
+  .course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .course {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 26px 24px;
+    transition: transform 0.28s, box-shadow 0.28s, border-color 0.28s;
+  }
+  .course:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 22px 44px rgba(11, 42, 74, 0.13);
+    border-color: #c9dbf2;
+  }
+  /* 课程卡片配图：负 margin 抵消卡片内边距，让图片贴满卡片顶部 */
+  .course .thumb {
+    aspect-ratio: 4 / 3;
+    margin: -26px -24px 18px;
+    border-radius: var(--radius) var(--radius) 0 0;
+    background-color: #e6edf6;
+    background-size: cover;
+    background-position: center;
+  }
+  .thumb-1 { background-image: var(--img-course1); }
+  .thumb-2 { background-image: var(--img-course2); }
+  .thumb-3 { background-image: var(--img-course3); }
+
+  .course .num {
+    font-size: 12px; font-weight: 800; letter-spacing: 0.16em;
+    color: var(--orange); margin-bottom: 12px;
+  }
+  .course h3 { font-size: 17.5px; margin-bottom: 10px; line-height: 1.4; }
+  .course p { font-size: 14px; color: var(--muted); }
+  .course .foot {
+    margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line);
+    font-size: 12.5px; color: #8494a8; display: flex; justify-content: space-between;
+  }
+
+  /* ---------------------------------------------------------
+     6. 数据指标条
+     --------------------------------------------------------- */
+  .stats { background: linear-gradient(120deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff; }
+  .stats .sec-head h2 { color: #fff; }
+  .stats .sec-head .eyebrow { color: #ffb88a; }
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .stat { text-align: center; padding: 22px 10px; border-radius: var(--radius);
+          background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.11); }
+  .stat b { display: block; font-size: 38px; font-weight: 800; color: var(--orange);
+            font-variant-numeric: tabular-nums; }
+  .stat b::after { content: "+"; font-size: 22px; margin-left: 2px; color: rgba(255,255,255,0.55); }
+  .stat small { display: block; margin-top: 6px; font-size: 13px; color: rgba(255,255,255,0.72); }
+
+  /* ---------------------------------------------------------
+     7. 联系方式
+     --------------------------------------------------------- */
+  .contact-box {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 38px; display: grid; grid-template-columns: 1fr 1fr; gap: 34px;
+    box-shadow: 0 18px 44px rgba(11, 42, 74, 0.07);
+  }
+  .contact-box h3 { font-size: 20px; margin-bottom: 12px; }
+  .contact-box p { color: var(--muted); font-size: 14.5px; }
+  .info-list { list-style: none; display: grid; gap: 14px; align-content: start; }
+  .info-list li { display: flex; gap: 12px; font-size: 14.5px; }
+  .info-list .k { color: var(--muted); min-width: 62px; }
+
+  /* ---------------------------------------------------------
+     8. 页脚
+     --------------------------------------------------------- */
+  footer {
+    background: #06182c; color: rgba(255,255,255,0.62);
+    padding: 30px 0; font-size: 13.5px; text-align: center;
+  }
+  footer b { color: #fff; }
+
+  /* ---------------------------------------------------------
+     9. 滚动入场动效（渐进增强写法，重要！）
+        默认：元素正常可见 —— 即使 JS 完全没运行，页面也不会空白
+        JS 运行后：给元素加 .pre 先隐藏，滚到视口再加 .show 淡入
+        这样学员漏粘 JS 面板时，页面照样完整显示，只是少了动画
+     --------------------------------------------------------- */
+  .reveal { transition: opacity .7s ease, transform .7s cubic-bezier(.22,.61,.36,1); }
+  .reveal.pre { opacity: 0; transform: translateY(34px); }
+  .reveal.show { opacity: 1; transform: none; }
+  .reveal.d1 { transition-delay: .08s; }
+  .reveal.d2 { transition-delay: .16s; }
+  .reveal.d3 { transition-delay: .24s; }
+
+  /* ---------------------------------------------------------
+     10. 响应式：三档断点
+     --------------------------------------------------------- */
+  @media (max-width: 900px) {
+    .about-grid, .contact-box { grid-template-columns: 1fr; gap: 28px; }
+    .course-grid { grid-template-columns: 1fr 1fr; }
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 620px) {
+    .nav { height: 56px; }
+    nav ul { gap: 14px; }
+    nav a { font-size: 12.5px; }
+    section { padding: 56px 0; }
+    .hero { padding: 68px 0 76px; }
+    .course-grid { grid-template-columns: 1fr; }
+    .contact-box { padding: 26px 20px; }
+  }
+
+  /* ---------------------------------------------------------
+     10. 返回顶部按钮（默认藏着，往下滚 400px 才出现）
+     说明：CSS 只负责"长什么样"，什么时候出现由 JS 决定（加 .show 类名）
+     --------------------------------------------------------- */
+  .to-top {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 46px;
+    height: 46px;
+    border: 0;
+    border-radius: 50%;
+    font-size: 20px;
+    line-height: 1;
+    color: #fff;
+    background: var(--navy);
+    cursor: pointer;
+    z-index: 60;
+    box-shadow: 0 10px 24px rgba(11, 42, 74, 0.35);
+    /* 默认隐藏：透明 + 不可点 + 稍微下沉 */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+  }
+  .to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .to-top:hover { background: var(--orange); }
